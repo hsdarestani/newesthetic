@@ -78,6 +78,39 @@ add_action('wp_head', function () {
     echo "\n<meta name=\"description\" content=\"" . esc_attr($target['description']) . "\">\n";
 }, 2);
 
+/** Stable local medical-business entity for all approved treatment snapshots. */
+add_action('wp_head', function () {
+    if (!aesthetic_is_snapshot_page()) { return; }
+
+    $schema = array(
+        '@context' => 'https://schema.org',
+        '@type' => 'MedicalClinic',
+        '@id' => home_url('/#medical-clinic'),
+        'name' => 'A+ Esthetic',
+        'url' => home_url('/'),
+        'telephone' => '+49 69 71417012',
+        'email' => 'Info@a-esthetic.de',
+        'image' => 'https://a-esthetic.de/wp-content/uploads/6.png',
+        'priceRange' => '€€',
+        'address' => array(
+            '@type' => 'PostalAddress',
+            'streetAddress' => 'Stiftstrasse 14, 2. OG',
+            'postalCode' => '60313',
+            'addressLocality' => 'Frankfurt am Main',
+            'addressCountry' => 'DE',
+        ),
+        'areaServed' => array(
+            '@type' => 'City',
+            'name' => 'Frankfurt am Main',
+        ),
+        'sameAs' => array('https://www.instagram.com/aplus.esthetic/'),
+    );
+
+    echo "\n<script type=\"application/ld+json\" id=\"aesthetic-local-medical-schema\">";
+    echo wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    echo "</script>\n";
+}, 30);
+
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('aesthetic-child', get_stylesheet_uri(), array(), '1.0.13');
 }, 100);
@@ -408,7 +441,14 @@ function aesthetic_snapshot_extract($html) {
         $head = $m[1];
         preg_match_all('#<style\b[^>]*>.*?</style>#is', $head, $styles);
         preg_match_all('#<link\b[^>]*rel=["\'][^"\']*stylesheet[^"\']*["\'][^>]*>#is', $head, $links);
-        $out['head'] = implode("\n", array_merge($styles[0] ?? array(), $links[0] ?? array()));
+        // Preserve page-specific FAQ JSON-LD. Previously only CSS was copied
+        // from snapshots, so the schema silently disappeared on production.
+        preg_match_all('#<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>.*?</script>#is', $head, $json_ld);
+        $out['head'] = implode("\n", array_merge(
+            $styles[0] ?? array(),
+            $links[0] ?? array(),
+            $json_ld[0] ?? array()
+        ));
     }
 
     if (preg_match('#<body[^>]*>(.*?)</body>#is', $html, $m)) {
