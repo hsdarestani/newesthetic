@@ -21,7 +21,7 @@ body.faltenbehandlung .image-shell img{object-position:center 25%}.top .brand{ga
  const source = params.get('utm_source') === 'meta' && params.get('utm_campaign') === campaign ? 'meta' : 'direct_other';
  const creative = /^a0[1-4]$/.test(params.get('utm_content') || '') ? params.get('utm_content') : '';
  const device = matchMedia('(max-width: 720px)').matches ? 'mobile' : matchMedia('(max-width: 1024px)').matches ? 'tablet' : 'desktop';
- let token = null, consent = null, busy = false, engaged = 0, scroll = 0, priceSeen = false, lastTick = Date.now();
+ let token = null, pendingRevoke = null, consent = null, busy = false, engaged = 0, scroll = 0, priceSeen = false, lastTick = Date.now();
  const post = (payload) => fetch(endpoint, {method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',keepalive:true,referrerPolicy:'no-referrer',body:JSON.stringify(payload)}).then(async r=>r.ok ? await r.json() : null).catch(()=>null);
  const send = (event,value) => token ? post({token,event,value}) : Promise.resolve(null);
  const read = () => {try{return JSON.parse(sessionStorage.getItem(key) || 'null')}catch{return null}};
@@ -51,19 +51,19 @@ body.faltenbehandlung .image-shell img{object-position:center 25%}.top .brand{ga
  settings.addEventListener('click',()=>{banner.hidden=false;});
  const feedback = banner.querySelector('[data-ae-feedback]');
  banner.querySelector('[data-ae-reject]').addEventListener('click',async()=>{
-   if(busy)return;busy=true;const old=token;token=null;consent=false;applyLinks();priceObserver?.disconnect();clear();
+   if(busy)return;busy=true;const old=token||pendingRevoke;pendingRevoke=old;token=null;consent=false;applyLinks();priceObserver?.disconnect();clear();
    // No cookie or storage access after refusal is required for the booking.
    const result=old?await post({event:'revoke',token:old}):{ok:true};
-   busy=false;if(result?.ok){banner.hidden=true;}else{feedback.textContent='Analyse beendet, Löschung konnte nicht bestätigt werden. Bitte erneut versuchen oder die Praxis kontaktieren.';}
+   busy=false;if(result?.ok){pendingRevoke=null;banner.hidden=true;}else{feedback.textContent='Analyse beendet, Löschung konnte nicht bestätigt werden. Bitte erneut versuchen oder die Praxis kontaktieren.';}
  });
  banner.querySelector('[data-ae-accept]').addEventListener('click',async()=>{
-   if(busy)return;if(token){banner.hidden=true;return;}busy=true;feedback.textContent='Wird gespeichert …';
+   if(busy||pendingRevoke)return;if(token){banner.hidden=true;return;}busy=true;feedback.textContent='Wird gespeichert …';
    const r=await post({event:'consent',consent:true,campaign,source,creative,device});
    busy=false;if(!r?.token){feedback.textContent='Analyse derzeit nicht verfügbar. Sie können ohne Analyse fortfahren.';return;}
    token=r.token;consent=true;save({token,at:Date.now(),source,creative});engaged=0;lastTick=Date.now();banner.hidden=true;activate();
  });
  const stored=read();
- if(stored?.token && Date.now()-stored.at<86400000 && stored.source===source && stored.creative===creative){token=stored.token;consent=true;banner.hidden=true;activate();}
+ if(stored?.token && Date.now()-stored.at<86400000 && stored.source===source && stored.creative===creative){busy=true;post({event:'validate',token:stored.token}).then(r=>{busy=false;if(r?.ok){token=stored.token;consent=true;banner.hidden=true;activate();}else{clear();}});}
  else if(stored){clear();}
  addEventListener('scroll',depth,{passive:true});
  setInterval(()=>{const now=Date.now();if(token && !document.hidden){engaged=Math.min(3600,engaged+Math.round(Math.min(now-lastTick,15000)/1000));if(engaged)send('engaged',engaged);}lastTick=now;},10000);
