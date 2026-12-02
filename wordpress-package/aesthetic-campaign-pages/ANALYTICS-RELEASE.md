@@ -1,0 +1,2 @@
+# Pending analytics release
+Deploy only after the Book analytics endpoint, migrations, daily retention purge, privacy review and consent wording are verified. Test accept/reject/withdraw, mobile browsers, UTM mapping, and cross-domain token handoff. No Meta Pixel or other third-party scripts. Production plugin ZIP intentionally not built or uploaded. Update version and package both pages together only after approval.
