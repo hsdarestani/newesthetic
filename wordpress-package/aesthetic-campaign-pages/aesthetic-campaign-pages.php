@@ -2,7 +2,7 @@
 /**
  * Plugin Name: A+ Esthetic Campaign Landing Pages
  * Description: Serves only the two approved standalone campaign landing pages, without replacing existing pages or changing theme, menus, or SEO metadata.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: A+ Esthetic
  */
 if (!defined('ABSPATH')) { exit; }
