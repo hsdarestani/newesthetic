@@ -2,7 +2,7 @@
 /**
  * Plugin Name: A+ Esthetic Campaign Landing Pages
  * Description: Serves only the two approved standalone campaign landing pages, without replacing existing pages or changing theme, menus, or SEO metadata.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: A+ Esthetic
  */
 if (!defined('ABSPATH')) { exit; }
@@ -23,6 +23,7 @@ function aplus_campaign_render_approved_pages() {
     header('Content-Type: text/html; charset=UTF-8');
     header('X-Robots-Tag: noindex, nofollow', true);
     header('X-Content-Type-Options: nosniff', true);
+    header('Referrer-Policy: no-referrer', true);
     if ($method === 'GET') { readfile($file); }
     exit;
 }
