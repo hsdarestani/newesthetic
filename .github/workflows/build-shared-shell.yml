@@ -28,10 +28,10 @@ jobs:
           PHP
           mkdir -p wordpress-package/releases
           cd wordpress-package
-          zip -q -r releases/aesthetic-shared-shell-1.0.0.zip aesthetic-shared-shell
+          zip -q -r releases/aesthetic-shared-shell-1.0.1.zip aesthetic-shared-shell
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add wordpress-package/releases/aesthetic-shared-shell-1.0.0.zip
+          git add wordpress-package/releases/aesthetic-shared-shell-1.0.1.zip
           git commit -m 'Package scoped shared page shell'
           git push
