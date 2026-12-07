@@ -75,8 +75,8 @@ for old,new in sorted(mapping.items(),key=lambda x:-len(x[0])):
 # Reserve a single shared grid cell for the four slides. Prevent late CSS from
 # altering their widths, normal flow or positions. Keep the two buttons visible.
 css+='''
-#ae-natural-elegance{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box}
-#ae-natural-elegance .ae-ne-copy{box-sizing:border-box;display:block;position:relative;max-width:700px;text-align:center;margin:0 auto}
+#ae-natural-elegance{display:grid;grid-template-columns:minmax(0,1fr)!important;place-items:center;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box}
+#ae-natural-elegance .ae-ne-copy{box-sizing:border-box;display:block;position:relative;width:min(47vw,700px)!important;max-width:700px;text-align:center;margin:0 auto}
 #ae-natural-elegance .ae-ne-headline{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;align-items:center!important;justify-items:stretch!important;width:100%!important;min-width:0!important;position:relative!important;overflow:visible!important;text-align:center!important}
 #ae-natural-elegance .ae-ne-slide{grid-area:1/1!important;position:relative!important;display:grid!important;width:100%!important;min-width:0!important;max-width:100%!important;float:none!important;align-content:center!important;justify-items:center!important;text-align:center!important;overflow:visible!important;pointer-events:none}
 #ae-natural-elegance .ae-ne-slide .ae-ne-kicker,#ae-natural-elegance .ae-ne-slide em{width:100%;max-width:100%;min-width:0;text-align:center;white-space:normal!important}
