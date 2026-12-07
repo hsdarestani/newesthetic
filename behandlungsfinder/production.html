@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15120f">
+  
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Entdecken Sie den interaktiven Behandlungsfinder von A+ Esthetic Frankfurt.">
+  <title>Behandlungsfinder | A+ Esthetic Frankfurt</title>
+  <link rel="icon" href="https://a-esthetic.de/wp-content/uploads/finder-lotus.webp" type="image/webp">
+  
+  <link rel="preload" href="https://a-esthetic.de/wp-content/uploads/finder-face-frau.webp" as="image" fetchpriority="high">
+  <style>@font-face{font-family:Instrument;src:url('https://aesthetic-finder-preview.hsdarestani.chatgpt.site/assets/instrument-serif.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Instrument;src:url('https://aesthetic-finder-preview.hsdarestani.chatgpt.site/assets/instrument-serif-italic.woff2') format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url('https://aesthetic-finder-preview.hsdarestani.chatgpt.site/assets/dm-sans.woff2') format('woff2');font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--base:#15120f;--cream:#f7f0e5;--muted:#c0b3a5;--gold:#e4bd7d;--gold-deep:#b49255;--line:#3a3128;--display:Instrument,Georgia,serif;--text:DM,Arial,sans-serif;--gutter:clamp(24px,5.3vw,82px);--motion:300ms cubic-bezier(.2,.65,.25,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{min-width:0;scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;color:var(--cream);background:radial-gradient(ellipse at 87% 14%,#251c15 0%,var(--base) 57%);font:400 16px/1.53 var(--text)}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #ffd493;outline-offset:4px}
+[hidden]{display:none!important}
+.visually-hidden,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:absolute;z-index:5;top:10px;left:15px;background:#1f1913;padding:10px 14px}
+.top{border-bottom:1px solid var(--line);background:#15120fe6}
+.top-inner,.finder,.footer-inner{width:min(calc(100% - var(--gutter)*2),1410px);margin-inline:auto}
+.top-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:11px;line-height:.96;font:400 33px/.89 var(--display);white-space:nowrap}
+.brand img{width:46px;height:auto;display:block}
+.brand small{display:block;color:var(--gold);font:600 10px/1 var(--text);letter-spacing:.24em;text-transform:uppercase;margin-top:8px}
+.outline,.primary{display:inline-flex;min-height:46px;align-items:center;justify-content:center;text-align:center;padding:10px 19px;border-radius:4px;font-weight:650;font-size:14px;transition:background var(--motion),color var(--motion),border-color var(--motion)}
+.outline{color:#f3d9b4;border:1px solid #7d6548;background:transparent}
+.outline:hover{border-color:var(--gold);background:#35281a}
+.primary{color:#201910;background:linear-gradient(112deg,#eacb96,var(--gold));border:1px solid #e8c389}
+.primary:hover{background:#f4d8a8}
+.primary:disabled{opacity:.55;cursor:default}
+.finder{display:grid;grid-template-columns:minmax(0, .93fr) minmax(0,1.10fr);grid-template-areas:'intro visual' 'categories visual' 'flow visual';grid-template-rows:auto auto 1fr;column-gap:clamp(36px,5.2vw,82px);padding-top:clamp(40px,5.15vw,80px);padding-bottom:clamp(50px,5.3vw,88px);align-items:start}
+.intro{grid-area:intro;padding-top:clamp(5px,1.1vw,17px)}
+.eyebrow{color:var(--gold);font:650 12px/1.2 var(--text);letter-spacing:.19em;text-transform:uppercase;margin:0 0 16px}
+.intro-label{display:flex;align-items:center;gap:12px}
+.intro-label::before{content:'';display:block;width:24px;height:1px;background:var(--gold-deep)}
+h1,h2,h3,p{overflow-wrap:break-word}
+h1{font:400 clamp(54px,5.4vw,92px)/.93 var(--display);letter-spacing:-.025em;margin:0;max-width:660px}
+h1 em{color:var(--gold);font-weight:400}
+.lede{margin:22px 0 0;max-width:375px;color:var(--muted);font-size:clamp(16px,1.3vw,19px);line-height:1.55}
+.categories{grid-area:categories;display:flex;justify-content:space-between;gap:4px;margin-top:32px;border-bottom:1px solid var(--line)}
+.categories button{min-height:46px;position:relative;font-size:14px;font-weight:600;white-space:nowrap;padding:1px clamp(4px,.5vw,9px) 7px;color:var(--muted);transition:color var(--motion)}
+.categories button:first-child{padding-left:0}
+.categories button:last-child{padding-right:0}
+.categories button:hover,.categories button[aria-pressed=true]{color:var(--gold)}
+.categories button[aria-pressed=true]::after{content:'';height:2px;background:var(--gold);position:absolute;left:0;right:0;bottom:-1px}
+.visual{grid-area:visual;min-width:0;position:sticky;top:18px}
+.figure{width:100%;aspect-ratio:1.02;position:relative;overflow:hidden;isolation:isolate;border-radius:6px 6px 4px 4px;background:#9a7a65}
+.image-wrap,.image-shade,.pins{position:absolute;inset:0}
+.image-wrap{transform-origin:var(--origin-x,50%) var(--origin-y,50%);transition:transform 680ms cubic-bezier(.2,.68,.28,1)}
+.figure[data-selected=true] .image-wrap{transform:scale(1.075)}
+.portrait{width:100%;height:100%;display:block;object-fit:fill}
+.portrait.swap{animation:appear 360ms ease both}
+.image-shade{pointer-events:none;background:linear-gradient(180deg,rgba(27,18,14,.37),transparent 25%,transparent 69%,rgba(27,18,14,.5));z-index:1}
+.visual-top,.visual-bottom{position:absolute;z-index:3;left:clamp(15px,2.1vw,31px);right:clamp(15px,2.1vw,31px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.visual-top{top:clamp(13px,1.55vw,24px);gap:10px}
+.visual-bottom{bottom:clamp(12px,1.65vw,24px)}
+.figure-category{font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#fff4e5;background:#2c211cd9;padding:7px 10px;border-radius:3px}
+#visual-caption{font-size:13px;font-weight:600;color:#fff9f0;background:#2c211de8;border-radius:3px;padding:5px 9px}
+.views{display:flex;align-items:center;pointer-events:auto;background:#291e18e8;border:1px solid #f1d8b15c;border-radius:30px;padding:3px;gap:1px}
+.views button{min-width:54px;min-height:36px;border-radius:24px;line-height:1;font-size:13px;font-weight:650;color:#fff1df;transition:background var(--motion),color var(--motion)}
+.views button[aria-pressed=true]{background:#f2dec1;color:#291e18}
+.views button:not([aria-pressed=true]):hover{background:#554032}
+.pins{z-index:2;pointer-events:none}
+.pin{pointer-events:auto;position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;outline-offset:-1px;scroll-margin:20px}
+.pin::before,.pin::after{content:'';position:absolute;border-radius:50%;transition:transform var(--motion),background var(--motion),box-shadow var(--motion)}
+.pin::before{width:26px;height:26px;background:#241a15ac;border:1px solid #fff4e4;box-shadow:0 0 0 2px #241a1559}
+.pin::after{width:7px;height:7px;background:#fff2dc}
+.pin:hover,.pin:focus-visible,.pin[aria-pressed=true]{z-index:3}
+.pin:is(:hover,:focus-visible,[aria-pressed=true])::before{transform:scale(1.16);background:#302319;box-shadow:0 0 0 6px #f7d8a07d}
+.pin[aria-pressed=true]::after{background:#ffcf80}
+.pin-name{pointer-events:none;position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#2b211bed;padding:4px 8px;border-radius:3px;color:#fff9ef;font-size:12px;font-weight:650;opacity:0;transition:opacity 200ms ease}
+.pin[data-side=left] .pin-name{left:auto;right:calc(100% + 4px)}
+.pin:hover .pin-name,.pin:focus-visible .pin-name,.pin[aria-pressed=true] .pin-name{opacity:1}
+.flow{grid-area:flow;min-width:0;margin-top:23px}
+.flow-content{animation:reveal 330ms cubic-bezier(.19,.62,.26,1) both}
+@keyframes reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes appear{from{opacity:.55}to{opacity:1}}
+.journey{list-style:none;padding:0;margin:0 0 17px;display:flex;align-items:center;gap:11px;flex-wrap:wrap;font-size:13px;color:#a89c8d;line-height:1.1}
+.journey li{display:flex;align-items:center;gap:7px}
+.journey li+li::before{content:'';width:14px;height:1px;background:#6c5842;margin-right:3px}
+.journey [aria-current=step]{color:var(--gold);font-weight:700}
+.journey li button{min-height:33px;text-decoration:underline;text-underline-offset:3px;color:#ece0d0}
+.flow h2,.dialog-head{font:400 clamp(38px,3.8vw,60px)/.96 var(--display);letter-spacing:-.013em;margin:0 0 11px}
+.flow-intro{margin:0 0 10px;color:var(--muted)}
+.region-list,.concern-list,.option-list{display:grid;list-style:none;padding:0;margin:0}
+.region-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.region-list li,.concern-list li,.option-list li{border-bottom:1px solid var(--line)}
+.choice{width:100%;display:flex;gap:13px;align-items:center;justify-content:space-between;min-height:46px;text-align:left;font-size:15px;font-weight:600;transition:color var(--motion),background var(--motion);padding:6px 2px}
+.choice::after{content:'';width:7px;height:7px;flex:none;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg);margin-right:5px}
+.choice:hover{color:var(--gold)}
+.choice:focus-visible{outline-offset:1px}
+.concern-list .choice,.option-list .choice{min-height:62px;padding:9px 3px}
+.choice small{color:var(--muted);display:block;font:400 14px/1.35 var(--text);margin-top:3px}
+.flow-note{font-size:13px;color:var(--muted);margin:16px 0 0;line-height:1.5}
+.flow h3{margin:0 0 9px;font:400 clamp(30px,3.2vw,46px)/1 var(--display)}
+.treatment{margin-top:18px;border-top:1px solid #685237;padding-top:19px}
+.treatment .eyebrow{margin-bottom:10px}
+.treatment p:not(.eyebrow){color:#e1d3c3;margin:0 0 14px}
+.treatment-meta{display:flex;flex-wrap:wrap;column-gap:15px;row-gap:2px;align-items:center;margin:0 0 12px;font-size:13px;color:var(--muted)}
+.treatment-meta strong{font-size:17px;font-weight:650;color:var(--gold)}
+.treatment details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 17px;padding:0 1px}
+.treatment summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 1px;font-size:14px;color:#efdfca}
+.treatment details p{font-size:14px}
+.treatment-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px}
+.inline-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px;color:#e0c498;transition:color var(--motion)}
+.inline-link:hover{color:#fff3dc}
+.more{margin-top:17px;border-top:1px solid var(--line)}
+.more button[aria-pressed=true]{color:var(--gold)}
+.more h3{font:650 13px/1.4 var(--text);color:var(--muted);margin:12px 0 1px}
+.footer{border-top:1px solid var(--line);color:#ab9e8e;font-size:13px}
+.footer-inner,.footer nav{display:flex;align-items:center;gap:clamp(11px,2.4vw,36px)}
+.footer-inner{justify-content:space-between;min-height:69px;flex-wrap:wrap;padding-block:8px}
+.footer nav{flex-wrap:wrap;gap:5px 21px}
+.footer button,.footer a{min-height:44px;display:inline-flex;align-items:center;color:#ddd0bf}
+.footer button:hover,.footer a:hover{text-decoration:underline;text-underline-offset:3px}
+.demo-tag{white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.demo-tag span{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+#modal{width:min(calc(100% - 28px),550px);max-height:calc(100% - 28px);border:1px solid #725c42;border-radius:8px;color:var(--cream);background:#221b15;padding:0;box-shadow:0 28px 80px #080604a3}
+#modal[open]{animation:reveal 260ms ease both}
+#modal::backdrop{background:#100c09c7;backdrop-filter:blur(5px)}
+#modal-content{position:relative;padding:clamp(23px,6vw,43px)}
+.close{position:absolute;right:10px;top:10px;width:44px;height:44px;color:#f5e4ce;display:grid;place-items:center;border-radius:50%;font-size:25px;line-height:1}
+.close:hover{background:#382a1e}
+.dialog-head{padding-right:22px;font-size:clamp(36px,7vw,50px)}
+.dialog-text{color:#dbcbb9;margin:11px 0 17px}
+.book-frame{border-block:1px solid #53432f;margin:18px 0;padding:14px 0}
+.book-frame span{display:block;color:var(--gold);font-size:13px;margin:0 0 3px}
+.book-frame strong{font-size:17px;font-weight:650}
+.slot-group{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 17px}
+.slot-group button[aria-pressed=true]{background:var(--gold);color:#211708;border-color:var(--gold)}
+.dialog-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:18px}
+.modal-status{color:var(--gold);font-size:14px;min-height:1.5em;margin:12px 0 0}
+@media (min-width:1000px){.finder{min-height:min(810px,calc(100vh - 149px))}}
+@media (max-width:1060px) and (min-width:761px){.finder{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:34px}.categories{gap:2px}.categories button{font-size:13px}.wide-break{display:none}.region-list{column-gap:13px}}
+@media (max-width:760px){
+  :root{--gutter:clamp(18px,4.7vw,34px)}
+  .top-inner{min-height:67px}.brand{font-size:29px;gap:7px}.brand img{width:39px}.brand small{font-size:9px;margin-top:6px}.header-consult{min-height:42px;padding:8px 11px;font-size:13px}
+  .finder{max-width:570px;grid-template-columns:minmax(0,1fr);grid-template-areas:'intro' 'categories' 'visual' 'flow';grid-template-rows:auto;gap:0;padding-top:30px;padding-bottom:38px}
+  .intro{padding-top:0}.intro-label{margin-bottom:12px}.intro-label::before{width:20px}h1{font-size:clamp(46px,10.8vw,72px);line-height:.96}.lede{margin-top:12px;max-width:330px;font-size:16px;line-height:1.42}.categories{margin-top:14px;gap:0}.categories button{font-size:clamp(12px,3.4vw,15px);padding-inline:3px;padding-bottom:3px}
+  .visual{position:static;margin-top:14px}.figure{aspect-ratio:1.02}.visual-top,.visual-bottom{left:10px;right:10px}.visual-top{top:10px}.visual-bottom{bottom:9px}.figure-category{font-size:10px;padding:6px 7px}.views{padding:2px}.views button{min-height:44px;min-width:52px;font-size:12px}#visual-caption{font-size:12px;padding:4px 7px}.pin::before{width:22px;height:22px}.pin::after{width:6px;height:6px}.pin-name{font-size:11px;left:calc(100% - 3px)}.pin[data-side=left] .pin-name{right:calc(100% - 3px)}
+  .flow{margin-top:19px}.journey{margin-bottom:12px}.flow h2{font-size:42px}.flow h3{font-size:36px}.more h3{font-size:13px}.region-list{column-gap:16px}.flow-intro{font-size:15px}.footer-inner{justify-content:flex-start;gap:0 20px;align-items:flex-start;padding:12px 0}.footer-inner>span{padding-top:10px}.footer nav{gap:5px 15px}
+}
+@media (max-width:359px){.brand{font-size:24px}.brand img{width:32px}.header-consult{font-size:12px}.wide-break{display:none}.region-list .choice{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+  
+</head>
+<body>
+  <a class="skip" href="#finder">Direkt zum Behandlungsfinder</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="https://a-esthetic.de/" target="_top" aria-label="A+ Esthetic, Startseite">
+        <img src="https://a-esthetic.de/wp-content/uploads/finder-lotus.webp" width="48" height="42" alt="">
+        <span>A+ Esthetic <small>Frankfurt</small></span>
+      </a>
+      <button class="outline header-consult" type="button" data-action="booking" data-id="beratung">Beratung buchen</button>
+    </div>
+  </header>
+  <main id="finder" class="finder" tabindex="-1">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow intro-label">Behandlungsfinder</p>
+      <h1 id="page-title">Was möchten Sie<br class="wide-break"> an sich <em>verändern?</em></h1>
+      <p class="lede">Entdecken Sie Behandlungen, die zu Ihren persönlichen Wünschen passen.</p>
+    </section>
+    <nav id="categories" class="categories" aria-label="Behandlungskategorien"></nav>
+    <section id="visual" class="visual" aria-labelledby="map-title">
+      <h2 class="visually-hidden" id="map-title">Interaktive Karte</h2>
+      <div class="figure" id="figure">
+        <div class="image-wrap" id="image-wrap">
+          <img class="portrait" id="portrait" src="https://a-esthetic.de/wp-content/uploads/finder-face-frau.webp" width="625" height="625" alt="Frontalporträt einer Frau zur Auswahl der Gesichtsbereiche" fetchpriority="high">
+        </div>
+        <div class="image-shade" aria-hidden="true"></div>
+        <div class="visual-top">
+          <span id="figure-category" class="figure-category">Gesicht</span>
+          <div class="views" id="views" role="group" aria-label="Porträtdarstellung">
+            <button type="button" data-action="view" data-id="frau" aria-pressed="true">Frau</button>
+            <button type="button" data-action="view" data-id="mann" aria-pressed="false">Mann</button>
+          </div>
+        </div>
+        <div class="pins" id="pins" role="group" aria-label="Bereiche auf dem Bild"></div>
+        <div class="visual-bottom"><span id="visual-caption">Wählen Sie direkt im Bild.</span></div>
+      </div>
+    </section>
+    <section id="flow" class="flow" aria-label="Behandlungen entdecken"></section>
+    <noscript><p>Bitte aktivieren Sie JavaScript, um den Behandlungsfinder zu verwenden.</p></noscript>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>A+ Esthetic <span aria-hidden="true">·</span> Stiftstraße 14, Frankfurt am Main</span>
+      <nav aria-label="Rechtliche Informationen">
+        <button type="button" data-action="privacy">Datenschutz</button>
+        <a href="https://a-esthetic.de/impressum/" rel="noreferrer" target="_blank">Impressum</a>
+        
+      </nav>
+    </div>
+  </footer>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+
+
+<script type="module">
+const clinic = 'https://a-esthetic.de';
+const botox = `${clinic}/botox-behandlungen`;
+const hyaluron = `${clinic}/hyaluronsaure-behandlungen`;
+const lipolyse = `${clinic}/injektions-lipolyse`;
+
+const categories = [
+  { id: 'gesicht', name: 'Gesicht', art: 'face', regions: [
+    { id: 'stirn', name: 'Stirn', pin: [50, 29], concerns: [
+      { id: 'stirnfalten', name: 'Stirnfalten', note: 'Waagerechte Linien beim Anheben der Brauen', treatments: ['botox-stirn'] },
+      { id: 'zornesfalte', name: 'Zornesfalte', note: 'Senkrechte Linien zwischen den Brauen', treatments: ['botox-zorn'] },
+    ] },
+    { id: 'augenpartie', name: 'Augenpartie', pin: [62, 40], concerns: [
+      { id: 'kraehenfuesse', name: 'Krähenfüße', note: 'Feine Linien seitlich der Augen', treatments: ['botox-augen'] },
+      { id: 'muede-augen', name: 'Müde wirkende Augenpartie', note: 'Ich möchte meine Möglichkeiten besprechen', treatments: ['beratung'] },
+    ] },
+    { id: 'wangen', name: 'Wangen', pin: [36, 51], concerns: [
+      { id: 'wangenvolumen', name: 'Weniger Volumen', note: 'Ich wünsche mir mehr Fülle an den Wangen', treatments: ['hyaluron-wangen'] },
+      { id: 'nasolabialfalte', name: 'Linien neben der Nase', note: 'Linien zwischen Nase und Mundwinkeln', treatments: ['hyaluron-linien'] },
+    ] },
+    { id: 'lippen', name: 'Lippen', pin: [50, 58], concerns: [
+      { id: 'lippenvolumen', name: 'Mehr Lippenvolumen', note: 'Ich wünsche mir etwas mehr Fülle', treatments: ['hyaluron-lippen'] },
+      { id: 'lippenkontur', name: 'Betonte Lippenkontur', note: 'Ich wünsche mir eine klarere Lippenform', treatments: ['hyaluron-lippen'] },
+    ] },
+    { id: 'kinn', name: 'Kinn', pin: [49, 71], concerns: [
+      { id: 'kinnkontur', name: 'Mehr Definition am Kinn', note: 'Ich möchte die Kontur meines Kinns besprechen', treatments: ['hyaluron-kinn'] },
+      { id: 'doppelkinn', name: 'Fülle unter dem Kinn', note: 'Ich möchte ein kleines Fettpolster besprechen', treatments: ['lipolyse-kinn'] },
+    ] },
+    { id: 'kieferpartie', name: 'Kieferpartie', pin: [64, 67], concerns: [
+      { id: 'kieferkontur', name: 'Klarere Kieferkontur', note: 'Ich möchte die untere Gesichtslinie betonen', treatments: ['hyaluron-kinn'] },
+    ] },
+    { id: 'hals', name: 'Hals', pin: [54, 81], concerns: [
+      { id: 'halslinien', name: 'Sichtbare Halsbänder', note: 'Senkrechte Bänder, die bei Anspannung hervortreten', treatments: ['botox-hals'] },
+      { id: 'hals-haut', name: 'Feine Linien am Hals', note: 'Ich möchte die Hautstruktur am Hals besprechen', treatments: ['potenza-hals'] },
+    ] },
+    { id: 'dekollete', name: 'Dekolleté', pin: [59, 93], concerns: [
+      { id: 'dekollete-linien', name: 'Feine Linien am Dekolleté', note: 'Ich möchte die Hautstruktur am Dekolleté besprechen', treatments: ['potenza-dekollete'] },
+    ] },
+  ] },
+  { id: 'koerper', name: 'Körper', art: 'body', regions: [
+    { id: 'arme', name: 'Oberarme', pin: [25, 30], concerns: [
+      { id: 'arme-kontur', name: 'Lokale Fettpolster', note: 'Ich möchte die Kontur der Oberarme besprechen', treatments: ['lipolyse-arme'] },
+    ] },
+    { id: 'bauch', name: 'Bauch', pin: [51, 52], concerns: [
+      { id: 'bauch-kontur', name: 'Lokale Fettpolster', note: 'Ich möchte ein kleines Fettpolster am Bauch besprechen', treatments: ['lipolyse-bauch'] },
+    ] },
+    { id: 'hueften', name: 'Hüften', pin: [66, 65], concerns: [
+      { id: 'hueften-kontur', name: 'Lokale Fettpolster', note: 'Ich möchte die Kontur an den Hüften besprechen', treatments: ['lipolyse-hueften'] },
+    ] },
+    { id: 'beine', name: 'Oberschenkel', pin: [43, 82], concerns: [
+      { id: 'beine-kontur', name: 'Lokale Fettpolster', note: 'Ich möchte die Kontur der Oberschenkel besprechen', treatments: ['lipolyse-beine'] },
+    ] },
+  ] },
+  { id: 'haut', name: 'Haut', art: 'face', regions: [
+    { id: 'gesichtshaut', name: 'Gesichtshaut', pin: [39, 55], concerns: [
+      { id: 'trockene-haut', name: 'Trockene Haut', note: 'Meine Haut wirkt trocken oder spannt', treatments: ['skinbooster'] },
+      { id: 'fahle-haut', name: 'Fahl wirkende Haut', note: 'Ich wünsche mir ein frischeres Hautbild', treatments: ['skinbooster', 'prp-haut'] },
+      { id: 'hautstruktur', name: 'Unebenmäßiges Hautbild', note: 'Sichtbare Poren oder unregelmäßige Hautstruktur', treatments: ['potenza'] },
+      { id: 'aknenarben', name: 'Sichtbare Aknenarben', note: 'Ich möchte die Haut nach abgeheilter Akne besprechen', treatments: ['potenza'] },
+    ] },
+    { id: 'haut-hals', name: 'Hals', pin: [54, 81], concerns: [
+      { id: 'haut-hals-linien', name: 'Feine Linien', note: 'Ich möchte die Hautstruktur am Hals besprechen', treatments: ['potenza-hals'] },
+    ] },
+    { id: 'haut-dekollete', name: 'Dekolleté', pin: [59, 93], concerns: [
+      { id: 'haut-dekollete-linien', name: 'Feine Linien', note: 'Ich möchte die Hautstruktur am Dekolleté besprechen', treatments: ['potenza-dekollete'] },
+    ] },
+  ] },
+  { id: 'haare', name: 'Haare', art: 'face', regions: [
+    { id: 'kopfhaut', name: 'Kopfhaut', pin: [50, 17], concerns: [
+      { id: 'duenner-werdendes-haar', name: 'Dünner werdendes Haar', note: 'Ich bemerke weniger Haardichte', treatments: ['prp-haar'] },
+      { id: 'haarausfall', name: 'Vermehrter Haarausfall', note: 'Ich möchte Ursachen und Möglichkeiten ärztlich besprechen', treatments: ['beratung-haar'] },
+    ] },
+    { id: 'gesichtsbehaarung', name: 'Gesichtsbehaarung', pin: [63, 63], concerns: [
+      { id: 'gesicht-haare', name: 'Weniger Haarwuchs', note: 'Ich wünsche mir eine längerfristige Haarreduktion', treatments: ['laser'] },
+    ] },
+    { id: 'koerperbehaarung', name: 'Körperbehaarung', art: 'body', pin: [41, 81], concerns: [
+      { id: 'koerper-haare', name: 'Weniger Haarwuchs', note: 'Ich wünsche mir eine längerfristige Haarreduktion', treatments: ['laser'] },
+    ] },
+  ] },
+  { id: 'wohlbefinden', name: 'Wohlbefinden', art: 'wellness', regions: [
+    { id: 'vitalitaet', name: 'Vitalität', concerns: [
+      { id: 'infusion-information', name: 'Interesse an Infusionen', note: 'Ich möchte mehr über Aufbau und Ablauf erfahren', treatments: ['infusion'] },
+      { id: 'wenig-energie', name: 'Anhaltende Müdigkeit', note: 'Ich möchte mögliche Ursachen ärztlich besprechen', treatments: ['beratung'] },
+    ] },
+  ] },
+];
+
+const consultation = 'Im persönlichen Gespräch klärt das ärztliche Team, welche Möglichkeiten zu Ihnen passen. Sie besprechen dabei auch Risiken, Alternativen und Kosten.';
+const make = (name, family, source, intro, limits, extra = {}) => ({
+  name, family, source, intro, limits, consultation, active: true, bookingRef: null, ...extra,
+});
+const btx = (name, source, intro, limits, extra = {}) => make(name, 'Botulinumtoxin', source, intro, limits, { price: 'ab 119 €', duration: 'Anwendung meist wenige Minuten', ...extra });
+const filler = (name, intro) => make(name, 'Hyaluronsäure', `${hyaluron}/`, intro, 'Das Ergebnis ist individuell und vorübergehend. Schwellungen oder Blutergüsse sind möglich.', { price: '220 € pro ml' });
+const lipo = (name, source, extra = {}) => make(name, 'Injektionslipolyse', source, 'Bei der Beratung wird geprüft, ob ein kleines, örtlich begrenztes Fettpolster mit einer Injektion behandelt werden kann.', 'Die Behandlung ist keine Methode zur Gewichtsabnahme. Vorübergehende Schwellungen und Druckempfindlichkeit sind möglich.', { art: 'body', ...extra });
+const rf = (name, price) => make(name, 'Potenza', `${clinic}/rf-microneedling/`, 'Feine Nadeln geben Radiofrequenzenergie in die Haut ab. Die Behandlung kann die Hautstruktur verfeinern.', 'Die Haut kann vorübergehend gerötet sein. Ob mehrere Sitzungen sinnvoll sind, hängt vom Hautbefund ab.', { price, duration: 'Je nach Areal etwa 30 bis 60 Minuten' });
+
+const treatments = {
+  'botox-stirn': btx('Faltenbehandlung der Stirn', `${botox}/botox-stirnfalten-zornesfalte-frankfurt/`, 'Botulinumtoxin kann die Aktivität ausgewählter Stirnmuskeln vorübergehend reduzieren. Dadurch können mimische Stirnlinien weniger ausgeprägt wirken.', 'Tiefere Linien können sichtbar bleiben. Die Brauenposition und die natürliche Mimik werden bei der Planung berücksichtigt.'),
+  'botox-zorn': btx('Faltenbehandlung der Zornesfalte', `${botox}/botox-stirnfalten-zornesfalte-frankfurt/`, 'Botulinumtoxin kann die Muskelaktivität zwischen den Brauen vorübergehend reduzieren. Dadurch können die Linien beim Zusammenziehen der Brauen weniger sichtbar wirken.', 'Tief eingeprägte Linien können bestehen bleiben. Wirkung, Risiken und Möglichkeiten werden im Gespräch individuell erläutert.'),
+  'botox-augen': btx('Faltenbehandlung der Augenpartie', `${botox}/botox-lachfalten-kraehenfuesse-frankfurt/`, 'Botulinumtoxin kann die Aktivität ausgewählter Muskeln seitlich der Augen vorübergehend reduzieren. So können mimische Linien beim Lächeln weicher wirken.', 'Linien, die auch in Ruhe sichtbar sind, können bestehen bleiben. Die Augenpartie wird vorab individuell beurteilt.'),
+  'botox-hals': btx('Behandlung sichtbarer Halsbänder', `${botox}/`, 'Botulinumtoxin kann bei ausgewählten muskulär bedingten Halsbändern in Betracht kommen.', 'Die Wirkung ist vorübergehend. Ob sichtbare Bänder muskulär bedingt sind, klärt das ärztliche Team.', { price: 'ab 299 €', duration: null }),
+  'hyaluron-wangen': filler('Wangenaufbau mit Hyaluronsäure', 'Hyaluronsäure kann gezielt Volumen an den Wangen ergänzen und die Konturen unterstützen.'),
+  'hyaluron-lippen': filler('Lippenbehandlung mit Hyaluronsäure', 'Hyaluronsäure kann die Lippenkontur betonen oder Volumen ergänzen. Das gewünschte Maß wird im Gespräch festgelegt.'),
+  'hyaluron-kinn': filler('Kinn und Kieferkontur mit Hyaluronsäure', 'Hyaluronsäure kann die Konturen am Kinn und entlang der Kieferlinie betonen.'),
+  'hyaluron-linien': filler('Behandlung der Nasolabialfalte', 'Hyaluronsäure kann je nach Befund den Übergang zwischen Nase und Mundwinkel weniger ausgeprägt wirken lassen.'),
+  'lipolyse-kinn': lipo('Injektionslipolyse am Kinn', `${lipolyse}/`, { art: 'face' }),
+  'lipolyse-arme': lipo('Injektionslipolyse an den Oberarmen', `${lipolyse}/`),
+  'lipolyse-bauch': lipo('Injektionslipolyse am Bauch', `${lipolyse}/fett-weg-spritze-bauch-frankfurt/`, { price: 'Erstbehandlung ab 250 €' }),
+  'lipolyse-hueften': lipo('Injektionslipolyse an den Hüften', `${lipolyse}/`),
+  'lipolyse-beine': lipo('Injektionslipolyse an den Oberschenkeln', `${lipolyse}/`),
+  skinbooster: make('Skinbooster', 'Hautqualität', `${clinic}/skinbooster/`, 'Ein Präparat mit Hyaluronsäure kann den Feuchtigkeitsgehalt der Haut unterstützen.', 'Der Fokus liegt auf der Hautqualität. Für einen gezielten Volumenaufbau gibt es andere Anwendungen.', { price: 'ab 250 €', duration: 'Anwendung meist wenige Minuten' }),
+  'prp-haut': make('PRP für die Gesichtshaut', 'Hautqualität', `${clinic}/prp-behandlung/`, 'Aufbereitetes körpereigenes Plasma wird in ausgewählte Hautbereiche eingebracht, um die Hautregeneration zu unterstützen.', 'Die sichtbare Veränderung ist individuell. Vorübergehende Rötungen und Blutergüsse sind möglich.'),
+  potenza: rf('Microneedling mit Radiofrequenz', 'Gesicht komplett ab 700 €'),
+  'potenza-hals': rf('Microneedling mit Radiofrequenz am Hals', 'ab 700 €'),
+  'potenza-dekollete': rf('Microneedling mit Radiofrequenz am Dekolleté', 'ab 700 €'),
+  'prp-haar': make('PRP für die Kopfhaut', 'Eigenblutbehandlung', `${clinic}/prp-behandlung/haarausfall-frankfurt/`, 'Körpereigenes plättchenreiches Plasma kann bei bestimmten Formen der Haarverdünnung zur Unterstützung der Haarwurzeln eingesetzt werden.', 'Ob PRP sinnvoll ist, hängt von der Ursache der Haarverdünnung ab. Mehrere Sitzungen können erforderlich sein.', { price: 'Einzelsitzung ab 350 €' }),
+  laser: make('Laserhaarentfernung', 'Langfristige Haarreduktion', `${clinic}/laser-behandlungen/`, 'Laserlicht wird eingesetzt, um unerwünschten Haarwuchs im Gesicht oder am Körper langfristig zu reduzieren.', 'Meist sind mehrere Sitzungen nötig. Hauttyp, Haarfarbe und Areal beeinflussen die Behandlung.', { price: 'Preis je nach Areal' }),
+  infusion: make('Beratung zur Infusionstherapie', 'Ärztliches Gespräch', `${clinic}/infusionstherapien/`, 'Im Gespräch erfahren Sie, welche Infusionen die Praxis anbietet und wann eine Anwendung ärztlich erwogen wird.', 'Ob eine Infusion medizinisch sinnvoll ist, hängt von Ihrer individuellen Situation ab.', { art: 'wellness' }),
+  beratung: make('Ästhetische Beratung', 'Persönliches Gespräch', `${clinic}/behandlungen/`, 'Besprechen Sie Ihre Wünsche und Fragen in Ruhe mit dem ärztlichen Team. Gemeinsam können Sie mögliche nächste Schritte abwägen.', 'Die Orientierung erfolgt im Gespräch. Bei anhaltenden Beschwerden steht die ärztliche Abklärung im Vordergrund.'),
+  'beratung-haar': make('Ärztliche Beratung zur Kopfhaut', 'Persönliches Gespräch', `${clinic}/prp-behandlung/haarausfall-frankfurt/`, 'Im Gespräch wird geklärt, welche Ursachen für vermehrten Haarausfall infrage kommen und welche nächsten Schritte sinnvoll sind.', 'Die Möglichkeiten hängen von der Ursache ab. Eine Behandlung wird erst nach ärztlicher Abklärung erwogen.'),
+};
+
+const aliases = { augen: 'augenpartie', jawline: 'kieferpartie' };
+const byOrder = (left, right) => (left.order ?? 0) - (right.order ?? 0);
+function activeTreatments(ids) {
+  return ids.filter(id => treatments[id]?.active).sort((a, b) => byOrder(treatments[a], treatments[b]));
+}
+function activeCategories() {
+  return categories.filter(category => category.active !== false).map(category => ({
+    ...category,
+    regions: category.regions.filter(region => region.active !== false).map(region => ({
+      ...region, concerns: region.concerns.filter(concern => concern.active !== false && activeTreatments(concern.treatments).length).sort(byOrder),
+    })).filter(region => region.concerns.length).sort(byOrder),
+  })).filter(category => category.regions.length).sort(byOrder);
+}
+function campaignEntry(params, available = activeCategories()) {
+  const concernId = params.get('anliegen') || params.get('concern');
+  const rawRegion = params.get('bereich') || params.get('region');
+  const regionId = aliases[rawRegion] || rawRegion;
+  const categoryId = params.get('kategorie') || params.get('category');
+  const ordered = [...available].sort((a, b) => Number(b.id === categoryId) - Number(a.id === categoryId));
+  for (const category of ordered) {
+    for (const region of category.regions) {
+      const concern = region.concerns.find(item => item.id === concernId);
+      if (concern) return { category: category.id, region: region.id, concern: concern.id };
+    }
+  }
+  for (const category of ordered) {
+    const region = category.regions.find(item => item.id === regionId);
+    if (region) return { category: category.id, region: region.id, concern: null };
+  }
+  return { category: ordered[0].id, region: null, concern: null };
+}
+
+
+const available = activeCategories();
+const state = { ...campaignEntry(new URLSearchParams(location.search || (document.referrer ? new URL(document.referrer).search : '')), available), view: 'frau', treatment: null };
+const images = {
+  'face-frau': 'Frontalporträt einer Frau zur Auswahl der Gesichtsbereiche',
+  'face-mann': 'Frontalporträt eines Mannes zur Auswahl der Gesichtsbereiche',
+  body: 'Vorderansicht des Körpers in heller Sportkleidung',
+  wellness: 'Illustrative Aufnahme eines Behandlungsraums mit Infusionsständer',
+};
+const figure = document.querySelector('#figure');
+const portrait = document.querySelector('#portrait');
+const nav = document.querySelector('#categories');
+const pins = document.querySelector('#pins');
+const flow = document.querySelector('#flow');
+const modal = document.querySelector('#modal');
+const modalContent = document.querySelector('#modal-content');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const miniature = matchMedia('(max-width: 760px)');
+const regionEvent = 'region_selection';
+const treatmentEvent = 'treatment_view';
+let booking = null;
+let opener = null;
+
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+const command = (action, id, label, extra = '') => `<button type="button" data-action="${action}" data-id="${escape(id)}" ${extra}>${escape(label)}</button>`;
+const picker = (action, item, note) => `<li><button type="button" class="choice" data-action="${action}" data-id="${escape(item.id)}"><span>${escape(item.name)}${note ? `<small>${escape(note)}</small>` : ''}</span></button></li>`;
+
+function getSelection() {
+  const category = available.find(item => item.id === state.category) || available[0];
+  const region = category.regions.find(item => item.id === state.region);
+  const concern = region?.concerns.find(item => item.id === state.concern);
+  const ids = concern ? activeTreatments(concern.treatments) : [];
+  const chosen = ids.includes(state.treatment) ? state.treatment : ids[0];
+  return { category, region, concern, ids, chosen };
+}
+
+function analytics() { /* No Finder analytics are enabled in production. */ }
+
+function renderNavigation(category) {
+  if (!nav.children.length) {
+    nav.innerHTML = available.map(item => command('category', item.id, item.name, 'aria-pressed="false"')).join('');
+  }
+  for (const button of nav.children) button.setAttribute('aria-pressed', String(button.dataset.id === category.id));
+}
+
+function renderMap({ category, region, chosen }) {
+  const treatment = treatments[chosen];
+  const art = treatment?.art || region?.art || category.art;
+  const imageId = art === 'face' ? `face-${state.view}` : art;
+  const imageURL = treatment?.image || region?.image || category.image || `https://a-esthetic.de/wp-content/uploads/finder-${imageId}.webp`;
+  const key = `${category.id}:${region?.id || ''}:${imageId}`;
+  if (portrait.getAttribute('src') !== imageURL) {
+    portrait.classList.remove('swap');
+    portrait.src = imageURL;
+    portrait.addEventListener('load', () => portrait.classList.add('swap'), { once: true });
+  }
+  portrait.alt = treatment?.imageAlt || region?.imageAlt || category.imageAlt || images[imageId];
+  document.querySelector('#views').hidden = art !== 'face';
+  for (const button of document.querySelector('#views').children) button.setAttribute('aria-pressed', String(button.dataset.id === state.view));
+  document.querySelector('#figure-category').textContent = category.name;
+  const position = region?.pin;
+  figure.style.setProperty('--origin-x', `${position?.[0] ?? 50}%`);
+  figure.style.setProperty('--origin-y', `${position?.[1] ?? 50}%`);
+  figure.dataset.selected = String(Boolean(position));
+  if (pins.dataset.key !== key) {
+    const matching = category.regions.filter(item => item.pin && (item.art || category.art) === art);
+    pins.innerHTML = matching.map(item => {
+      const [x, y] = item.pin;
+      return `<button type="button" class="pin" style="--x:${x}%;--y:${y}%" data-action="region" data-id="${escape(item.id)}" data-side="${x > 53 ? 'right' : 'left'}" aria-label="${escape(item.name)} im Bild auswählen" aria-pressed="${item === region}"><span class="pin-name" aria-hidden="true">${escape(item.name)}</span></button>`;
+    }).join('');
+    pins.dataset.key = key;
+  }
+  document.querySelector('#visual-caption').textContent = region?.name || (pins.children.length ? 'Wählen Sie direkt im Bild.' : 'Wählen Sie ein Thema.');
+}
+
+function journey(step) {
+  return `<ol class="journey" aria-label="Fortschritt">${['Bereich', 'Anliegen', 'Behandlung'].map((name, index) => {
+    if (index < step) return `<li>${command('journey', index, name)}</li>`;
+    return `<li${index === step ? ' aria-current="step"' : ''}>${name}</li>`;
+  }).join('')}</ol>`;
+}
+
+function treatmentMarkup(id) {
+  const item = treatments[id];
+  return `<article class="treatment">
+    <p class="eyebrow">${escape(item.family)}</p>
+    <h3 id="treatment-title" tabindex="-1">${escape(item.name)}</h3>
+    <p>${escape(item.intro)}</p>
+    ${item.price || item.duration ? `<div class="treatment-meta">${item.price ? `<strong>${escape(item.price)}</strong>` : ''}${item.duration ? `<span>${escape(item.duration)}</span>` : ''}</div>` : ''}
+    <details><summary>Beratung, Ablauf und Grenzen</summary><p>${escape(item.limits)}</p><p>${escape(item.consultation)}</p>${item.price ? '<p>Preise dienen der Orientierung. Ärztliche Leistungen werden nach der GOÄ abgerechnet.</p>' : ''}</details>
+    <div class="treatment-actions">${command('booking', id, 'Termin buchen', 'class="primary"')} <a class="inline-link" href="${escape(item.source)}" rel="noreferrer" target="_blank">Praxisinformationen<span class="visually-hidden"> in neuem Tab öffnen</span></a></div>
+  </article>`;
+}
+
+function renderFlow({ category, region, concern, ids, chosen }) {
+  let content;
+  if (concern) {
+    const alternatives = ids.filter(id => id !== chosen);
+    content = `${journey(2)}<h2 id="flow-title" tabindex="-1">${ids.length > 1 ? 'Ihre Möglichkeiten' : 'Eine mögliche Option'}</h2>
+      <p class="flow-intro">${escape(region.name)} · ${escape(concern.name)}</p>${treatmentMarkup(chosen)}
+      ${alternatives.length ? `<div class="more"><h3>Weitere Möglichkeit</h3><ul class="option-list">${alternatives.map(id => picker('treatment', { id, name: treatments[id].name })).join('')}</ul></div>` : ''}`;
+  } else if (region) {
+    content = `${journey(1)}<h2 id="flow-title" tabindex="-1">${escape(region.name)}</h2><p class="flow-intro">Was möchten Sie besprechen?</p><ul class="concern-list">${region.concerns.map(item => picker('concern', item, item.note)).join('')}</ul>`;
+  } else {
+    const wellness = category.id === 'wohlbefinden';
+    content = `${journey(0)}<h2 id="flow-title" tabindex="-1">${wellness ? 'Thema wählen' : 'Bereich wählen'}</h2><ul class="region-list">${category.regions.map(item => picker('region', item)).join('')}</ul><p class="flow-note">Zur Orientierung vor Ihrer persönlichen Beratung.</p>`;
+  }
+  flow.innerHTML = `<div class="flow-content">${content}</div>`;
+}
+
+function render(focus = null) {
+  const selection = getSelection();
+  renderNavigation(selection.category);
+  renderMap(selection);
+  if (focus === 'map') return;
+  renderFlow(selection);
+  if (focus) {
+    const heading = document.querySelector(focus === 'treatment' ? '#treatment-title' : '#flow-title');
+    heading.focus({ preventScroll: true });
+    const box = heading.getBoundingClientRect();
+    if (miniature.matches || box.top < 10 || box.bottom > innerHeight - 40) {
+      heading.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
+    }
+  }
+}
+
+function showDialog(content, trigger) {
+  modalContent.innerHTML = `<button type="button" class="close" data-action="close" aria-label="Fenster schließen">×</button>${content}`;
+  if (!modal.open) {
+    opener = trigger;
+    modal.showModal();
+  }
+  document.querySelector('#modal-title').focus({ preventScroll: true });
+}
+
+const bookingBase = 'https://book.a-esthetic.de/';
+function bookingLink(slug, label, cls = 'primary') {
+  return `<a class="${cls}" href="${bookingBase}?service=${encodeURIComponent(slug)}" target="_top" rel="noreferrer">${escape(label)}</a>`;
+}
+function renderBooking(trigger) {
+  const id = booking.id;
+  const treatment = treatments[id];
+  const head = `<p class="eyebrow">Terminbuchung</p><h2 class="dialog-head" id="modal-title" tabindex="-1">${escape(treatment.name)}</h2>`;
+  if (id.startsWith('botox-')) {
+    showDialog(`${head}<p class="dialog-text">Waren Sie bereits für eine Faltenbehandlung bei uns?</p><div class="dialog-actions">${bookingLink('botox-neupatient','Ich bin neu in der Praxis')}${bookingLink('botox-bestandspatient','Ich bin Bestandspatient','outline')}</div>`, trigger);
+    return;
+  }
+  const slug = id.startsWith('hyaluron-') ? 'hyaluron' :
+    id.startsWith('lipolyse-') ? 'injektionslipolyse' :
+    id.startsWith('potenza') ? 'rf-microneedling' :
+    id === 'laser' ? 'laser-haarentfernung' :
+    id === 'infusion' ? 'infusionstherapie' :
+    id === 'beratung' || id === 'beratung-haar' ? 'aesthetische-erstberatung' : null;
+  if (!slug) {
+    showDialog(`${head}<p class="dialog-text">Diese Behandlung ist derzeit nicht direkt online buchbar. Vereinbaren Sie gerne eine persönliche Erstberatung, um Ihre Möglichkeiten zu besprechen.</p><div class="dialog-actions">${bookingLink('aesthetische-erstberatung','Erstberatung buchen')}</div>`, trigger);
+    return;
+  }
+  showDialog(`${head}<p class="dialog-text">Wählen Sie Ihren Termin direkt im Buchungssystem unserer Praxis. Falls gerade keine Onlinebuchung möglich ist, können Sie es später erneut versuchen oder uns über die Kontaktseite erreichen.</p><div class="dialog-actions">${bookingLink(slug,'Termin auswählen')}<a class="inline-link" href="https://a-esthetic.de/kontakt/" target="_top">Kontakt zur Praxis</a></div>`, trigger);
+}
+
+function renderPrivacy(trigger) {
+  showDialog(`<p class="eyebrow">Behandlungsfinder</p><h2 class="dialog-head" id="modal-title" tabindex="-1">Datenschutz</h2><p class="dialog-text">Die Auswahl im Behandlungsfinder bleibt in Ihrem Browser. Es werden hier keine Kontaktdaten oder Angaben zu Ihrer Auswahl an einen Statistikdienst übertragen.</p><a class="inline-link" href="https://a-esthetic.de/datenschutz/" target="_blank" rel="noreferrer">Datenschutzhinweise der Praxis</a>`, trigger);
+}
+
+modal.addEventListener('close', () => {
+  booking = null;
+  opener?.focus({ preventScroll: true });
+  opener = null;
+});
+modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+
+document.body.addEventListener('click', event => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  const { action, id } = button.dataset;
+  switch (action) {
+    case 'category':
+      if (state.category === id) return;
+      Object.assign(state, { category: id, region: null, concern: null, treatment: null });
+      render();
+      break;
+    case 'view':
+      state.view = id;
+      render('map');
+      break;
+    case 'region':
+      if (state.region === id && !state.concern) {
+        document.querySelector('#flow-title').focus({ preventScroll: true });
+        if (miniature.matches) document.querySelector('#flow-title').scrollIntoView({ block: 'start' });
+        return;
+      }
+      Object.assign(state, { region: id, concern: null, treatment: null });
+      analytics(regionEvent);
+      render('stage');
+      break;
+    case 'concern':
+      Object.assign(state, { concern: id, treatment: null });
+      analytics(treatmentEvent);
+      render('stage');
+      break;
+    case 'treatment':
+      state.treatment = id;
+      analytics(treatmentEvent);
+      render('treatment');
+      break;
+    case 'journey':
+      if (id === '0') state.region = null;
+      Object.assign(state, { concern: null, treatment: null });
+      render('stage');
+      break;
+    case 'booking':
+      if (!treatments[id]?.active) return;
+      analytics('booking_click');
+      booking = { id };
+      renderBooking(button);
+      break;
+    case 'privacy': renderPrivacy(button); break;
+    case 'close': modal.close(); break;
+  }
+});
+
+render();
+analytics('finder_visit');
+if (state.region) analytics(regionEvent);
+if (state.concern) analytics(treatmentEvent);
+
+</script>
+</body></html>
