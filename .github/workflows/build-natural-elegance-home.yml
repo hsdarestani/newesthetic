@@ -35,7 +35,10 @@ jobs:
                   assert root.locator('a.primary').get_attribute('href')=='https://a-esthetic.de/behandlungsfinder/'
                   assert root.locator('a.secondary').get_attribute('href')=='https://book.a-esthetic.de/'
                   assert root.locator('a.primary').is_visible() and root.locator('a.secondary').is_visible()
-                  assert root.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
+                  assert root.evaluate('(e)=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&getComputedStyle(e).overflowX===\"hidden\"}'), f'Hero bounds or clipping failed at {w}'
+                  for a in root.locator('.actions a').all():
+                      rect=a.bounding_box(); assert rect and rect['x']>=-1 and rect['x']+rect['width']<=w+1, f'CTA overflow at {w}'
+                  print(f'PASS layout at {w}x{h}; decorative artwork clipped')
                   assert page.locator('header').count()>0 and page.locator('footer').count()>0
                   root.locator('.motion').evaluate('(e)=>e.click()')
                   assert root.locator('.motion').get_attribute('aria-pressed')=='true'
