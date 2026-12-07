@@ -1,0 +1,37 @@
+name: Build shared page shell package
+on:
+  push:
+    branches: [ops/natural-elegance-home-20261207]
+    paths: ['.github/workflows/build-shared-shell.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          php -l wordpress-package/aesthetic-shared-shell/aesthetic-shared-shell.php
+          php <<'PHP'
+          <?php
+          define('ABSPATH', __DIR__);
+          function add_action(...$args) {}
+          function register_activation_hook(...$args) {}
+          function register_deactivation_hook(...$args) {}
+          require 'wordpress-package/aesthetic-shared-shell/aesthetic-shared-shell.php';
+          $home=file_get_contents('index.html');
+          $finder='<div id="aesthetic-finder-root"><section>Finder</section></div><script>window.finderTest=true;</script>';
+          $snapshot=ae_shared_finder_snapshot($home,$finder);
+          if (!$snapshot || substr_count($snapshot,'<header ')!==1 || substr_count($snapshot,'<footer ')!==1 || strpos($snapshot,'href="/#behandlungen"')===false || strpos($snapshot,$finder)===false) {exit(1);}
+          echo "PASS: shared original header/footer, home navigation targets, untouched Finder content\n";
+          PHP
+          mkdir -p wordpress-package/releases
+          cd wordpress-package
+          zip -q -r releases/aesthetic-shared-shell-1.0.0.zip aesthetic-shared-shell
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add wordpress-package/releases/aesthetic-shared-shell-1.0.0.zip
+          git commit -m 'Package scoped shared page shell'
+          git push
