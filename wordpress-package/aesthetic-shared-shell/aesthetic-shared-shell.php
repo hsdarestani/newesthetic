@@ -2,7 +2,7 @@
 /**
  * Plugin Name: A+ Esthetic Shared Page Shell
  * Description: Reuses the homepage snapshot shell for the Treatment Finder and removes the homepage trust-to-philosophy gap.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: A+ Esthetic
  */
 if (!defined('ABSPATH')) { exit; }
@@ -56,3 +56,20 @@ function ae_shared_purge() {
 }
 register_activation_hook(__FILE__, 'ae_shared_purge');
 register_deactivation_hook(__FILE__, 'ae_shared_purge');
+
+// Prevent delayed-script optimizers from postponing the shared mobile menu.
+// Preserve the theme's single existing handler; no duplicate event listener.
+add_action('template_redirect', static function () {
+    if (!is_page(11710) || is_admin() || is_preview()) { return; }
+    ob_start(static function ($html) {
+        return preg_replace_callback('~<script\b([^>]*\bid=["\']aesthetic-mobile-menu-js["\'][^>]*)>~i', static function ($m) {
+            return '<script' . $m[1] . ' data-nowprocket data-no-optimize="1">';
+        }, $html);
+    });
+}, -100);
+add_action('init', static function () {
+    if (get_option('ae_shared_shell_version') !== '1.0.1') {
+        update_option('ae_shared_shell_version', '1.0.1', false);
+        ae_shared_purge();
+    }
+}, 20);
