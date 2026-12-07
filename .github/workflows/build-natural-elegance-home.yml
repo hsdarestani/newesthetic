@@ -1,0 +1,52 @@
+name: Build public Natural Elegance homepage package
+on:
+  push:
+    branches: [ops/natural-elegance-home-20261207]
+    paths: ['.github/workflows/build-natural-elegance-home.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip install tinycss2 playwright==1.56.0
+          php -l wordpress-package/aesthetic-natural-elegance/aesthetic-natural-elegance.php
+          python tools/build-natural-elegance-home.py
+          python -m playwright install chromium
+      - name: Verify homepage fragment in desktop and mobile browsers
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          html=Path('/tmp/ae-home-preview.html').read_text()
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for w,h in [(1440,900),(390,844),(320,740)]:
+                  page=browser.new_page(viewport={'width':w,'height':h})
+                  page.route('**/*',lambda route: route.fulfill(status=200,content_type='text/html',body=html) if route.request.url=='https://a-esthetic.de/' else route.abort())
+                  page.goto('https://a-esthetic.de/',wait_until='domcontentloaded')
+                  root=page.locator('#ae-natural-elegance')
+                  assert root.count()==1
+                  assert root.locator('.portrait img').count()==2
+                  assert root.locator('.portrait img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)')
+                  assert root.locator('a.primary').get_attribute('href')=='https://a-esthetic.de/behandlungsfinder/'
+                  assert root.locator('a.secondary').get_attribute('href')=='https://book.a-esthetic.de/'
+                  assert root.locator('a.primary').is_visible() and root.locator('a.secondary').is_visible()
+                  assert root.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
+                  assert page.locator('header').count()>0 and page.locator('footer').count()>0
+                  root.locator('.motion').evaluate('(e)=>e.click()')
+                  assert root.locator('.motion').get_attribute('aria-pressed')=='true'
+                  page.close()
+              browser.close()
+          print('PASS: portraits, animated hero, two live targets, pause, original navigation/footer and viewport widths')
+          PY
+      - name: Publish public presentation-only package in existing repository
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add wordpress-package/releases/aesthetic-natural-elegance-1.0.0.zip
+          git commit -m 'Build public approved homepage hero package'
+          git push
