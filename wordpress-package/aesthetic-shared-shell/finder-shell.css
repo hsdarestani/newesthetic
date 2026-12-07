@@ -1,0 +1,17 @@
+/* Same fixed header and footer as the homepage, with dedicated Finder flow. */
+body.page-id-11710 .aesthetic-snapshot-root > header.header{position:fixed!important;top:0;left:0;right:0;width:100%;margin:0!important;background:rgba(18,14,11,.97)!important}
+body.page-id-11710 #ae-shared-finder-main{padding:92px 0 0!important;margin:0!important;max-width:none!important;width:100%;background:#15120f}
+body.page-id-11710 #aesthetic-finder-root{background:radial-gradient(ellipse at 87% 14%,#251c15 0%,#15120f 57%)!important;color:#f7f0e5}
+body.page-id-11710 #aesthetic-finder-root .finder{margin-block:0!important}
+body.page-id-11710 #aesthetic-finder-root .intro{padding-inline:0!important;max-width:none!important}
+body.page-id-11710 #aesthetic-finder-root .treatment{display:block!important;position:relative!important;min-height:0!important;height:auto!important;background:none!important;color:#f7f0e5!important;border:0!important;border-top:1px solid #685237!important;box-shadow:none!important;padding:19px 0 0!important;margin:18px 0 0!important;overflow:visible!important;text-align:left!important;cursor:auto!important}
+body.page-id-11710 #aesthetic-finder-root .treatment:before,body.page-id-11710 #aesthetic-finder-root .treatment:after{display:none!important}
+body.page-id-11710 #aesthetic-finder-root .treatment p:not(.eyebrow){display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;max-width:none!important;font-size:16px!important;line-height:1.55!important}
+body.page-id-11710 #aesthetic-finder-root .treatment h3{font-size:clamp(30px,3.2vw,46px)!important;text-transform:none!important}
+body.page-id-11710 #aesthetic-finder-root h1{max-width:660px!important;text-transform:none!important}
+body.page-id-11710 #aesthetic-finder-root .visual{top:110px}
+body.page-id-11710 #aesthetic-finder-root .categories button{white-space:nowrap!important}
+body.page-id-11710 #aesthetic-finder-root .portrait{max-width:none!important}
+body.page-id-11710 #aesthetic-finder-root .pin-name{white-space:nowrap!important}
+@media(max-width:1000px){body.page-id-11710 #ae-shared-finder-main{padding-top:64px!important}}
+@media(max-width:760px){body.page-id-11710 #aesthetic-finder-root .visual{position:static}body.page-id-11710 #aesthetic-finder-root .flow h2{font-size:42px!important;line-height:.96!important}body.page-id-11710 #aesthetic-finder-root .flow h3{font-size:36px!important;line-height:1!important}body.page-id-11710 #aesthetic-finder-root .more h3{font-size:13px!important}}
