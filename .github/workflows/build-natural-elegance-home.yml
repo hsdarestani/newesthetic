@@ -40,6 +40,7 @@ jobs:
                   assert root.locator('a.ae-ne-primary').is_visible() and root.locator('a.ae-ne-secondary').is_visible()
                   assert root.evaluate('(e)=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&getComputedStyle(e).overflowX===\"hidden\"}'), f'Hero bounds or clipping failed at {w}'
                   slides=root.locator('.ae-ne-slide').evaluate_all('(ss)=>ss.map(s=>({x:s.getBoundingClientRect().x,w:s.getBoundingClientRect().width,area:getComputedStyle(s).gridArea}))')
+                  print('VIEW',w,h,root.bounding_box(),root.locator('.ae-ne-copy').bounding_box(),slides,flush=True)
                   assert len(slides)==4 and max(s['x'] for s in slides)-min(s['x'] for s in slides)<25 and min(s['w'] for s in slides)>w*.28, slides
                   for a in root.locator('.ae-ne-actions a').all():
                       rect=a.bounding_box(); assert rect and rect['x']>=-1 and rect['x']+rect['width']<=w+1 and rect['y']+rect['height']<=h+25, f'CTA overflow at {w}'
