@@ -2,7 +2,7 @@
 /**
  * Plugin Name: A+ Esthetic Natural Elegance Homepage
  * Description: Reversible homepage-only hero replacement using the approved Natural Elegance artwork.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: A+ Esthetic
  */
 if (!defined('ABSPATH')) { exit; }
@@ -31,3 +31,11 @@ function ae_ne_hero_purge() {
 }
 register_activation_hook(__FILE__, 'ae_ne_hero_purge');
 register_deactivation_hook(__FILE__, 'ae_ne_hero_purge');
+
+// Refresh cached homepage once after a successful plugin upgrade.
+add_action('init', static function () {
+    if (get_option('ae_ne_hero_cache_version') !== '1.0.1') {
+        update_option('ae_ne_hero_cache_version', '1.0.1', false);
+        ae_ne_hero_purge();
+    }
+}, 20);
