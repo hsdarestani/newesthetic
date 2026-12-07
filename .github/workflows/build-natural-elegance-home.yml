@@ -26,22 +26,27 @@ jobs:
               browser=p.chromium.launch()
               for w,h in [(1440,900),(390,844),(320,740)]:
                   page=browser.new_page(viewport={'width':w,'height':h})
-                  page.route('**/*',lambda route: route.fulfill(status=200,content_type='text/html',body=html) if route.request.url=='https://a-esthetic.de/' else route.abort())
+                  page.route('**/*',lambda route: route.fulfill(status=200,content_type='text/html',body=html) if route.request.url=='https://a-esthetic.de/' else route.continue_())
                   page.goto('https://a-esthetic.de/',wait_until='domcontentloaded')
+                  page.wait_for_timeout(5000)
+                  page.mouse.move(70,160)
+                  page.wait_for_timeout(1500)
                   root=page.locator('#ae-natural-elegance')
                   assert root.count()==1
-                  assert root.locator('.portrait img').count()==2
-                  assert root.locator('.portrait img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)')
-                  assert root.locator('a.primary').get_attribute('href')=='https://a-esthetic.de/behandlungsfinder/'
-                  assert root.locator('a.secondary').get_attribute('href')=='https://book.a-esthetic.de/'
-                  assert root.locator('a.primary').is_visible() and root.locator('a.secondary').is_visible()
+                  assert root.locator('.ae-ne-portrait img').count()==2
+                  assert root.locator('.ae-ne-portrait img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)')
+                  assert root.locator('a.ae-ne-primary').get_attribute('href')=='https://a-esthetic.de/behandlungsfinder/'
+                  assert root.locator('a.ae-ne-secondary').get_attribute('href')=='https://book.a-esthetic.de/'
+                  assert root.locator('a.ae-ne-primary').is_visible() and root.locator('a.ae-ne-secondary').is_visible()
                   assert root.evaluate('(e)=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&getComputedStyle(e).overflowX===\"hidden\"}'), f'Hero bounds or clipping failed at {w}'
-                  for a in root.locator('.actions a').all():
-                      rect=a.bounding_box(); assert rect and rect['x']>=-1 and rect['x']+rect['width']<=w+1, f'CTA overflow at {w}'
+                  slides=root.locator('.ae-ne-slide').evaluate_all('(ss)=>ss.map(s=>({x:s.getBoundingClientRect().x,w:s.getBoundingClientRect().width,area:getComputedStyle(s).gridArea}))')
+                  assert len(slides)==4 and max(s['x'] for s in slides)-min(s['x'] for s in slides)<25 and min(s['w'] for s in slides)>w*.28, slides
+                  for a in root.locator('.ae-ne-actions a').all():
+                      rect=a.bounding_box(); assert rect and rect['x']>=-1 and rect['x']+rect['width']<=w+1 and rect['y']+rect['height']<=h+25, f'CTA overflow at {w}'
                   print(f'PASS layout at {w}x{h}; decorative artwork clipped')
                   assert page.locator('header').count()>0 and page.locator('footer').count()>0
-                  root.locator('.motion').evaluate('(e)=>e.click()')
-                  assert root.locator('.motion').get_attribute('aria-pressed')=='true'
+                  root.locator('.ae-ne-motion').evaluate('(e)=>e.click()')
+                  assert root.locator('.ae-ne-motion').get_attribute('aria-pressed')=='true'
                   page.close()
               browser.close()
           print('PASS: portraits, animated hero, two live targets, pause, original navigation/footer and viewport widths')
@@ -50,6 +55,6 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add wordpress-package/releases/aesthetic-natural-elegance-1.0.0.zip
+          git add wordpress-package/releases/aesthetic-natural-elegance-1.0.1.zip
           git commit -m 'Build public approved homepage hero package'
           git push
