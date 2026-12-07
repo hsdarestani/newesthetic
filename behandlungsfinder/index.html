@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15120f">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Entdecken Sie den interaktiven Behandlungsfinder von A+ Esthetic Frankfurt.">
+  <title>Behandlungsfinder | A+ Esthetic Frankfurt</title>
+  <link rel="icon" href="./assets/lotus.webp" type="image/webp">
+  <link rel="preload" href="./assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="./assets/face-frau.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./finder.js"></script>
+</head>
+<body>
+  <a class="skip" href="#finder">Direkt zum Behandlungsfinder</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="A+ Esthetic, Finder Startseite">
+        <img src="./assets/lotus.webp" width="48" height="42" alt="">
+        <span>A+ Esthetic <small>Frankfurt</small></span>
+      </a>
+      <button class="outline header-consult" type="button" data-action="booking" data-id="beratung">Beratung buchen</button>
+    </div>
+  </header>
+  <main id="finder" class="finder" tabindex="-1">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow intro-label">Behandlungsfinder</p>
+      <h1 id="page-title">Was möchten Sie<br class="wide-break"> an sich <em>verändern?</em></h1>
+      <p class="lede">Entdecken Sie Behandlungen, die zu Ihren persönlichen Wünschen passen.</p>
+    </section>
+    <nav id="categories" class="categories" aria-label="Behandlungskategorien"></nav>
+    <section id="visual" class="visual" aria-labelledby="map-title">
+      <h2 class="visually-hidden" id="map-title">Interaktive Karte</h2>
+      <div class="figure" id="figure">
+        <div class="image-wrap" id="image-wrap">
+          <img class="portrait" id="portrait" src="./assets/face-frau.webp" width="625" height="625" alt="Frontalporträt einer Frau zur Auswahl der Gesichtsbereiche" fetchpriority="high">
+        </div>
+        <div class="image-shade" aria-hidden="true"></div>
+        <div class="visual-top">
+          <span id="figure-category" class="figure-category">Gesicht</span>
+          <div class="views" id="views" role="group" aria-label="Porträtdarstellung">
+            <button type="button" data-action="view" data-id="frau" aria-pressed="true">Frau</button>
+            <button type="button" data-action="view" data-id="mann" aria-pressed="false">Mann</button>
+          </div>
+        </div>
+        <div class="pins" id="pins" role="group" aria-label="Bereiche auf dem Bild"></div>
+        <div class="visual-bottom"><span id="visual-caption">Wählen Sie direkt im Bild.</span></div>
+      </div>
+    </section>
+    <section id="flow" class="flow" aria-label="Behandlungen entdecken"></section>
+    <noscript><p>Bitte aktivieren Sie JavaScript, um den Behandlungsfinder zu verwenden.</p></noscript>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>A+ Esthetic <span aria-hidden="true">·</span> Stiftstraße 14, Frankfurt am Main</span>
+      <nav aria-label="Rechtliche Informationen">
+        <button type="button" data-action="privacy">Datenschutz</button>
+        <a href="https://a-esthetic.de/impressum/" rel="noreferrer" target="_blank">Impressum</a>
+        <span class="demo-tag"><span></span>Interaktive Demo</span>
+      </nav>
+    </div>
+  </footer>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+
+
+</body></html>
