@@ -1,4 +1,4 @@
-name: Inspect live homepage section gap and shared header
+name: Verify live shared shell and homepage gap
 on:
   push:
     branches: [ops/natural-elegance-home-20261207]
@@ -25,6 +25,18 @@ jobs:
                   page.wait_for_timeout(3500)
                   info=page.evaluate("""()=>{const describe=e=>{let s=getComputedStyle(e),r=e.getBoundingClientRect();return {tag:e.tagName,id:e.id,cls:e.className,x:r.x,y:r.y,w:r.width,h:r.height,mb:s.marginBottom,mt:s.marginTop,pb:s.paddingBottom,pt:s.paddingTop,bg:s.backgroundColor,position:s.position,display:s.display}};let trust=document.querySelector('section.trust'),phil=document.querySelector('section.philosophy');return {body:document.body.className,headers:[...document.querySelectorAll('header,.whb-header,.aesthetic-mobile-menu-toggle')].filter(e=>e.getBoundingClientRect().height>0).map(e=>({info:describe(e),html:e.outerHTML.slice(0,4000)})),gap:trust&&phil?{trust:describe(trust),philosophy:describe(phil),between:phil.getBoundingClientRect().top-trust.getBoundingClientRect().bottom,siblings:[...trust.parentElement.children].slice(0,6).map(describe)}:null,root:document.querySelector('#aesthetic-finder-root')&&describe(document.querySelector('#aesthetic-finder-root'))}}""")
                   print(url,json.dumps(info,ensure_ascii=False),flush=True)
+                  assert page.locator('header.header').count()==1, 'Expected original snapshot header'
+                  assert page.locator('.aesthetic-mobile-menu-toggle').is_visible()
+                  if url.endswith('behandlungsfinder/'):
+                      assert page.locator('#aesthetic-finder-root').get_attribute('data-initialized')=='true'
+                      assert page.locator('#pins .pin').count()>0
+                      assert page.locator('header.whb-header').count()==0
+                      page.locator('.aesthetic-mobile-menu-toggle').click()
+                      assert page.locator('.aesthetic-mobile-menu-toggle').get_attribute('aria-expanded')=='true'
+                      page.locator('.aesthetic-mobile-menu-toggle').click()
+                  else:
+                      assert abs(info['gap']['between'])<1, info['gap']['between']
+                  print('LIVE PASS',url,flush=True)
                   page.close()
               browser.close()
           PY
