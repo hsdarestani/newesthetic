@@ -44,7 +44,8 @@ css=scoped(tinycss2.parse_stylesheet(css,skip_comments=True,skip_whitespace=True
 # Namespace animation names to avoid collisions with the existing site.
 keys=re.findall(r'@(?:-webkit-)?keyframes\s+([\w-]+)',css)
 for name in set(keys):
-    css=re.sub(r'(?<![\w-])'+re.escape(name)+r'(?![\w-])','aeNe_'+name,css)
+    css=re.sub(r'(@(?:-webkit-)?keyframes\s+)'+re.escape(name)+r'(?=\s*\{)',lambda m:m.group(1)+'aeNe_'+name,css)
+    css=re.sub(r'(animation(?:-name)?\s*:[^;{}]*)(?<![\w-])'+re.escape(name)+r'(?![\w-])',lambda m:m.group(1)+'aeNe_'+name,css)
 css+='''
 .aesthetic-snapshot-root > header.header{position:relative!important;background:#17120e!important}
 #ae-natural-elegance{width:100%;margin:0;padding:0;min-height:calc(100svh - 92px);color:var(--ink);font:15px Arial,Helvetica,sans-serif}
