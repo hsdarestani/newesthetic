@@ -541,7 +541,7 @@ add_action('wp_footer', function () {
             return haystack.indexOf('doctolib') !== -1 ||
                 haystack.indexOf('wa.me') !== -1 ||
                 haystack.indexOf('whatsapp') !== -1 ||
-                haystack.indexOf('simplybook') !== -1 ||
+                haystack.indexOf('online-buchung') !== -1 ||
                 haystack.indexOf('termin buchen') !== -1 ||
                 haystack.indexOf('termin-buchen') !== -1;
         }
